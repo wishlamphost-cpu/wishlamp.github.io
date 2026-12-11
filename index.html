@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050814">
+  <meta name="description" content="WISHLAMP Observatory — An interactive deep-space star map for sharing anonymous dreams and zero-cost kindness.">
+  <title>WISHLAMP — Deep-Space Dream Observatory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to observatory</a>
+  <div class="scroll-beam" id="scroll-beam" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#observatory" aria-label="WISHLAMP Observatory home">
+        <span class="brand-orb" aria-hidden="true">✦</span>
+        <span>WISHLAMP</span>
+        <span class="brand-tag">OBSERVATORY</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="#observatory">Star Map</a>
+        <a href="#launch-dock">Launch Dream</a>
+        <a href="#kindness-exchange">Kindness Exchange</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="wallet-pill" id="wallet-toggle" type="button" aria-expanded="false" aria-controls="wallet-popover">
+          <span class="star-icon" aria-hidden="true">★</span>
+          <span id="header-balance">100</span>
+          <span class="wallet-label">Stars</span>
+          <span class="chevron" aria-hidden="true">▾</span>
+        </button>
+
+        <div class="wallet-popover" id="wallet-popover" hidden>
+          <div class="popover-head">
+            <div>
+              <p class="eyebrow">Encouragement Pocket</p>
+              <h2 class="popover-title"><span id="wallet-balance">100</span> ★ Stars</h2>
+            </div>
+            <span class="zero-money-chip">Zero-Money</span>
+          </div>
+          <p class="popover-copy">Local encouragement tokens stored in this browser. Never bought, sold, or cashed out.</p>
+          <div class="popover-buttons">
+            <button class="btn btn-glass btn-sm" type="button" data-add-stars="10">+10 ★</button>
+            <button class="btn btn-glass btn-sm" type="button" data-add-stars="25">+25 ★</button>
+            <button class="btn btn-ghost btn-sm" id="reset-button" type="button">Reset</button>
+          </div>
+          <div class="reset-confirm" id="reset-confirm" hidden>
+            <span>Restore starter sky &amp; 100 ★?</span>
+            <div class="reset-confirm-row">
+              <button class="btn btn-danger btn-xs" id="reset-confirm-yes" type="button">Yes</button>
+              <button class="btn btn-ghost btn-xs" id="reset-confirm-no" type="button">No</button>
+            </div>
+          </div>
+          <p class="popover-status" id="wallet-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- OBSERVATORY HERO + FULL-BLEED STAR MAP -->
+    <section class="observatory-section" id="observatory" aria-labelledby="observatory-title">
+      <div class="nebula nebula-gold" aria-hidden="true"></div>
+      <div class="nebula nebula-indigo" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="observatory-top">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot"></span> Anonymous Celestial Sanctuary</p>
+            <h1 id="observatory-title">Chart a dream into <em>living starlight.</em></h1>
+            <p class="hero-sub">Share what you are hoping for without names or money, light up someone else's constellation with Stars, or trade zero-cost skills and time.</p>
+          </div>
+
+          <div class="hero-cta-cluster">
+            <a class="btn btn-primary" href="#launch-dock">Launch a Dream <span aria-hidden="true">✦</span></a>
+            <a class="btn btn-glass" href="#kindness-exchange">Offer Kindness <span aria-hidden="true">♡</span></a>
+          </div>
+        </div>
+
+        <!-- TELEMETRY STRIP -->
+        <div class="telemetry-bar" aria-label="Observatory live telemetry">
+          <div class="telemetry-item">
+            <span class="telemetry-value" id="stat-dreams">0</span>
+            <span class="telemetry-label">Active Constellations</span>
+          </div>
+          <div class="telemetry-divider" aria-hidden="true"></div>
+          <div class="telemetry-item">
+            <span class="telemetry-value" id="stat-stars">0 ★</span>
+            <span class="telemetry-label">Stars Lit Together</span>
+          </div>
+          <div class="telemetry-divider" aria-hidden="true"></div>
+          <div class="telemetry-item">
+            <span class="telemetry-value" id="stat-kindness">0</span>
+            <span class="telemetry-label">Zero-Cost Offers</span>
+          </div>
+          <div class="telemetry-promise">
+            <span aria-hidden="true">◈</span> 100% anonymous · No real names, links, or currency
+          </div>
+        </div>
+
+        <!-- INTERACTIVE STAR MAP DECK -->
+        <div class="starmap-deck">
+          <div class="starmap-toolbar">
+            <div class="filter-pills" role="group" aria-label="Filter constellations by category">
+              <button class="pill is-active" type="button" data-sky-filter="all">All Sectors</button>
+              <button class="pill" type="button" data-sky-filter="Learning">Learning</button>
+              <button class="pill" type="button" data-sky-filter="Creative">Creative</button>
+              <button class="pill" type="button" data-sky-filter="Community">Community</button>
+              <button class="pill" type="button" data-sky-filter="Wellbeing">Wellbeing</button>
+              <button class="pill" type="button" data-sky-filter="Everyday">Everyday</button>
+            </div>
+
+            <div class="starmap-controls">
+              <label class="search-box">
+                <span class="sr-only">Search dreams</span>
+                <input id="sky-search" type="search" placeholder="Search dreams or aliases…">
+              </label>
+              <label class="sort-box">
+                <span class="sr-only">Sort dreams</span>
+                <select id="sky-sort" aria-label="Sort dreams">
+                  <option value="newest">Newest</option>
+                  <option value="lit">Most Lit</option>
+                  <option value="closest">Closest to Goal</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="canvas-stage">
+            <canvas id="sky-canvas" tabindex="0" aria-label="Interactive galaxy sky. Use left and right arrow keys to cycle wishes and Enter to explore."></canvas>
+
+            <button class="shooting-star-btn" id="shooting-star-btn" type="button" title="Send a comet across the sky">
+              Make a wish <span aria-hidden="true">☄</span>
+            </button>
+
+            <div class="hover-hud" id="hover-hud" hidden>
+              <span class="hud-cat" id="hud-cat"></span>
+              <strong class="hud-title" id="hud-title"></strong>
+              <span class="hud-meta" id="hud-meta"></span>
+            </div>
+
+            <p class="canvas-caption" aria-hidden="true">Hover a galaxy to watch its stars shimmer · Click any galaxy to explore</p>
+          </div>
+
+          <!-- CONSTELLATION CARDS -->
+          <div class="dream-grid" id="wish-list" aria-label="Dreams in the observatory"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAUNCH A DREAM DOCK -->
+    <section class="section-block" id="launch-dock" aria-labelledby="launch-title">
+      <div class="container">
+        <div class="dock-layout">
+          <div class="dock-intro">
+            <p class="eyebrow">Beacon Transmission</p>
+            <h2 id="launch-title">Place your dream in tonight's sky</h2>
+            <p>Every dream gets its own deterministic star geometry and starburst hue. Keep your story completely anonymous—never share real names, handles, or payment links.</p>
+
+            <div class="alias-generator-card">
+              <div class="alias-row">
+                <div>
+                  <span class="alias-caption">Cosmic Alias Preview</span>
+                  <strong class="alias-preview" id="alias-preview">Velvet Orbit</strong>
+                </div>
+                <button class="btn btn-glass btn-sm" id="roll-alias-btn" type="button">Shuffle ↻</button>
+              </div>
+              <small>Leave the alias field blank to use this cosmic name automatically.</small>
+            </div>
+          </div>
+
+          <form class="glass-card launch-form" id="wish-form" novalidate>
+            <div class="form-grid">
+              <label class="field">
+                <span>Anonymous alias <span class="muted">(optional)</span></span>
+                <input name="alias" id="wish-alias-input" maxlength="24" placeholder="e.g. Mossy Comet">
+              </label>
+
+              <label class="field">
+                <span>Sector / Category</span>
+                <select name="category" required>
+                  <option value="Learning">Learning</option>
+                  <option value="Creative">Creative</option>
+                  <option value="Wellbeing">Wellbeing</option>
+                  <option value="Community">Community</option>
+                  <option value="Everyday">Everyday</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+
+              <label class="field field-full">
+                <span class="label-split">
+                  <span>Dream title</span>
+                  <span class="counter" id="wish-title-count">0 / 70</span>
+                </span>
+                <input name="title" maxlength="70" required placeholder="What are you hoping to learn, build, or mend?">
+              </label>
+
+              <label class="field field-full">
+                <span class="label-split">
+                  <span>Your story</span>
+                  <span class="counter" id="wish-story-count">0 / 500</span>
+                </span>
+                <textarea name="story" rows="4" maxlength="500" required placeholder="Share what this dream means to you. Keep it warm and anonymous."></textarea>
+              </label>
+
+              <label class="field">
+                <span>Star goal</span>
+                <input name="target" type="number" min="1" max="10000" value="50" required>
+              </label>
+
+              <div class="field">
+                <span>Starburst theme</span>
+                <div class="hue-picker" role="radiogroup" aria-label="Choose starburst hue">
+                  <label class="hue-option">
+                    <input type="radio" name="hue" value="gold" checked>
+                    <span class="hue-swatch hue-gold"></span> Solar Gold
+                  </label>
+                  <label class="hue-option">
+                    <input type="radio" name="hue" value="rose">
+                    <span class="hue-swatch hue-rose"></span> Nebula Rose
+                  </label>
+                  <label class="hue-option">
+                    <input type="radio" name="hue" value="mint">
+                    <span class="hue-swatch hue-mint"></span> Aurora Mint
+                  </label>
+                </div>
+              </div>
+
+              <label class="field field-full">
+                <span>Zero-cost help needed <span class="muted">(optional)</span></span>
+                <input name="helpNeeded" maxlength="100" placeholder="e.g. beginner pattern tips, 20 mins of feedback">
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <span class="form-note">Stored locally in your browser observatory.</span>
+              <button class="btn btn-primary" type="submit">Ignite Constellation <span aria-hidden="true">✦</span></button>
+            </div>
+            <p class="form-feedback" id="wish-feedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINDNESS EXCHANGE -->
+    <section class="section-block kindness-block" id="kindness-exchange" aria-labelledby="kindness-title">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <p class="eyebrow">Mutual Aid · Zero Currency</p>
+            <h2 id="kindness-title">Kindness Exchange</h2>
+            <p class="section-sub">Offer a skill, lend an hour of patient company, or share an item you no longer need. Everything is free—always.</p>
+          </div>
+        </div>
+
+        <div class="exchange-layout">
+          <div class="exchange-feed">
+            <div class="exchange-filters">
+              <div class="intent-tabs" role="group" aria-label="Filter by intent">
+                <button class="pill is-active" type="button" data-intent-filter="all">All Posts</button>
+                <button class="pill" type="button" data-intent-filter="Offering">Offering Help</button>
+                <button class="pill" type="button" data-intent-filter="Looking for">Asking for Help</button>
+              </div>
+              <div class="select-pair">
+                <select id="help-category-filter" aria-label="Filter kindness by category">
+                  <option value="all">All categories</option>
+                  <option>Learning</option>
+                  <option>Creative</option>
+                  <option>Wellbeing</option>
+                  <option>Community</option>
+                  <option>Everyday</option>
+                  <option>Other</option>
+                </select>
+                <select id="help-type-filter" aria-label="Filter kindness by type">
+                  <option value="all">All types</option>
+                  <option value="Skill">Skill</option>
+                  <option value="Time">Time</option>
+                  <option value="Item">Item</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="help-grid" id="help-list" aria-live="polite"></div>
+            <p class="empty-box" id="help-empty" hidden>No kindness posts match those filters. Try clearing a filter or post the first offer.</p>
+          </div>
+
+          <form class="glass-card help-form" id="help-form" novalidate>
+            <p class="eyebrow">Contribute</p>
+            <h3>Post a Kindness</h3>
+
+            <label class="field">
+              <span>I want to</span>
+              <select name="intent" required>
+                <option value="Offering">Offer free help</option>
+                <option value="Looking for">Ask for free help</option>
+              </select>
+            </label>
+
+            <div class="two-col">
+              <label class="field">
+                <span>Type</span>
+                <select name="type" required>
+                  <option value="Skill">Skill</option>
+                  <option value="Time">Time</option>
+                  <option value="Item">Item</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Category</span>
+                <select name="category" required>
+                  <option>Learning</option>
+                  <option>Creative</option>
+                  <option>Wellbeing</option>
+                  <option>Community</option>
+                  <option>Everyday</option>
+                  <option>Other</option>
+                </select>
+              </label>
+            </div>
+
+            <label class="field">
+              <span class="label-split">
+                <span>Headline</span>
+                <span class="counter" id="help-title-count">0 / 60</span>
+              </span>
+              <input name="title" maxlength="60" required placeholder="e.g. Happy to review a first draft">
+            </label>
+
+            <label class="field">
+              <span class="label-split">
+                <span>Details</span>
+                <span class="counter" id="help-details-count">0 / 240</span>
+              </span>
+              <textarea name="details" rows="3" maxlength="240" required placeholder="Describe how you can help. Avoid personal contact info."></textarea>
+            </label>
+
+            <button class="btn btn-primary btn-block" type="submit">Publish to Exchange <span aria-hidden="true">♡</span></button>
+            <p class="form-feedback" id="help-feedback" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="#observatory"><span class="brand-orb" aria-hidden="true">✦</span><span>WISHLAMP</span></a>
+      <p>A quiet corner of the cosmos for anonymous hope and zero-cost kindness.</p>
+      <span class="footer-meta">Local-only browser prototype</span>
+    </div>
+  </footer>
+
+  <!-- CONSTELLATION INSPECTOR MODAL -->
+  <div class="modal-backdrop" id="wish-modal" hidden>
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-story">
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close constellation inspector">×</button>
+
+      <div class="modal-top-bar">
+        <span class="modal-badge" id="modal-category"></span>
+        <span class="modal-alias" id="modal-alias"></span>
+      </div>
+
+      <h2 id="modal-title"></h2>
+      <p class="modal-story" id="modal-story"></p>
+
+      <div class="modal-meter">
+        <div class="meter-row">
+          <span>Constellation Illumination</span>
+          <strong id="modal-progress-label"></strong>
+        </div>
+        <div class="meter-track"><span id="modal-progress-bar"></span></div>
+      </div>
+
+      <p class="modal-help" id="modal-help" hidden></p>
+
+      <!-- SEND STARS & OPTIONAL WHISPER -->
+      <div class="gift-box">
+        <p class="gift-prompt" id="give-prompt">Send Stars to brighten this constellation:</p>
+
+        <div class="whisper-composer" id="whisper-composer">
+          <div class="whisper-presets" aria-label="Quick encouragement presets">
+            <button class="preset-chip" type="button" data-whisper="Rooting for you from afar ✦">Rooting for you ✦</button>
+            <button class="preset-chip" type="button" data-whisper="Keep going, one small step at a time.">One step at a time</button>
+            <button class="preset-chip" type="button" data-whisper="Your dream belongs in the sky.">Belongs in the sky</button>
+          </div>
+          <input id="whisper-input" maxlength="110" placeholder="Optional anonymous note to attach with your Stars…">
+        </div>
+
+        <div class="give-buttons">
+          <button class="btn btn-star" type="button" data-give="1">+1 ★</button>
+          <button class="btn btn-star" type="button" data-give="5">+5 ★</button>
+          <button class="btn btn-star" type="button" data-give="10">+10 ★</button>
+          <button class="btn btn-glass" id="complete-goal-btn" type="button" hidden>Light the rest ★</button>
+        </div>
+        <p class="give-status" id="give-status" role="status"></p>
+      </div>
+
+      <!-- ENCOURAGEMENT WHISPERS LIST -->
+      <div class="whispers-section">
+        <div class="whispers-head">
+          <h3>Starlight Whispers</h3>
+          <button class="btn btn-ghost btn-xs" id="export-card-btn" type="button">Export Star Card (PNG)</button>
+        </div>
+        <ul class="whisper-list" id="modal-whispers"></ul>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
